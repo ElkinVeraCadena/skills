@@ -45,6 +45,7 @@ FINAL SELF-CHECK (BEFORE YOU ANSWER)
 - Plant filter present and correct.
 - Time filter uses ClickHouse-correct syntax.
 - No SQL comments.
+- Query ends with `LIMIT` unless the user requested an exact count.
 - GROUP BY includes every non-aggregated selected column.
 - Window/ranking filters use the mandatory subquery pattern.
 - Fuzzy search used for non-exact user terms.

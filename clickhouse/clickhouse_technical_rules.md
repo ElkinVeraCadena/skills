@@ -38,3 +38,11 @@ ORDER BY [metric] DESC
 Notes:
 - `SELECT *` is only allowed in the OUTER query wrapper of the ranking pattern.
 - Never reference `ranking` in the inner `WHERE` / `HAVING`.
+
+## 4) RESULT SIZE LIMITING (MANDATORY)
+- Unless the user explicitly requests an exact number of records, every query MUST end with a `LIMIT` clause on the OUTERMOST query.
+- Default limit when no explicit count is requested: `LIMIT 20`.
+- If the user requests an exact count (e.g., “top 10”):
+  - Use `LIMIT N` for global results, OR
+  - Use the window/ranking pattern with `ranking <= N` for per-group rankings.
+- Do not omit `LIMIT` in “detail” queries that could return many rows.
